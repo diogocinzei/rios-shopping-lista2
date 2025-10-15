@@ -1,0 +1,30 @@
+{
+  "rules": {
+    "items": {
+      ".read": "auth != null",
+      ".write": "auth != null",
+      "$itemId": {
+        ".validate": "newData.hasChildren(['id', 'name', 'category', 'quantity'])"
+      }
+    },
+    "users": {
+      ".read": "auth != null",
+      "$uid": {
+        ".write": "auth.uid === $uid || root.child('users').child(auth.uid).child('role').val() === 'Admin'",
+        ".validate": "newData.hasChildren(['email', 'role'])"
+      }
+    },
+    "tags": {
+      ".read": "auth != null",
+      ".write": "root.child('users').child(auth.uid).child('role').val() === 'Admin'",
+      "$tagId": {
+        ".validate": "newData.hasChildren(['id', 'name', 'permissions'])"
+      }
+    },
+    "permissions": {
+      ".read": "auth != null",
+      ".write": "root.child('users').child(auth.uid).child('role').val() === 'Admin'"
+    }
+  }
+}
+

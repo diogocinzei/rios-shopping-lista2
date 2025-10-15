@@ -1,0 +1,23 @@
+{
+  "rules": {
+    "items": {
+      ".read": "auth != null",
+      ".write": "auth != null",
+      "$itemId": {
+        ".validate": "newData.hasChildren(['id', 'name', 'category', 'quantity'])"
+      }
+    },
+    "users": {
+      ".read": "auth != null",
+      "$uid": {
+        ".write": "auth.uid === $uid",
+        ".validate": "newData.hasChildren(['email', 'role'])"
+      }
+    },
+    "permissions": {
+      ".read": "auth != null",
+      ".write": "auth != null"
+    }
+  }
+}
+
